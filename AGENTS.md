@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+- Chat requests stream through `src/routes/api/chat.ts`, which proxies to CometAPI using the `COMETAPI_API_KEY` secret; why: the key must stay server-side and streaming needs a raw Response.
+- Chat history and theme live in browser localStorage (`src/lib/chat-store.ts`); why: the app has no accounts yet, so there is no owner to scope stored chats to.
